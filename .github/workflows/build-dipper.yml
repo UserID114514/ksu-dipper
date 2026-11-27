@@ -1,0 +1,133 @@
+name: Build BakaSU kernel for dipper
+
+on:
+  workflow_dispatch:
+    inputs:
+      ksu_ref:
+        description: 'BakaSU 分支或 tag'
+        required: false
+        default: 'main'
+      manual_hook:
+        description: '用 Manual Hook 编译（4.9 必须开）'
+        type: boolean
+        default: true
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+
+    steps:
+      - name: 释放磁盘空间
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - uses: actions/checkout@v7
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang-14 lld-14 llvm-14 gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \
+            bc bison flex libssl-dev libelf-dev zip unzip cpio python3 rsync
+          clang-14 --version | head -1
+          aarch64-linux-gnu-gcc --version | head -1
+
+      - name: 拉取内核源码与 BakaSU
+        run: |
+          git clone --depth 1 -b dipper-q-oss \
+            https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git ksrc
+          git clone --depth 1 -b "${{ inputs.ksu_ref }}" \
+            https://github.com/Baka-SU/BakaSU.git ksu
+          echo "KSU commit: $(git -C ksu rev-parse --short HEAD)"
+          head -4 ksrc/Makefile
+
+      - name: 注入 KernelSU
+        run: |
+          ln -sfn ../../ksu/kernel ksrc/drivers/kernelsu
+          grep -q "kernelsu" ksrc/drivers/Makefile \
+            || echo 'obj-$(CONFIG_KSU) += kernelsu/' >> ksrc/drivers/Makefile
+          grep -q 'drivers/kernelsu/Kconfig' ksrc/drivers/Kconfig \
+            || sed -i '/endmenu/i source "drivers/kernelsu/Kconfig"' ksrc/drivers/Kconfig
+          tail -3 ksrc/drivers/Makefile
+          grep -n kernelsu ksrc/drivers/Kconfig
+
+      - name: 生成 defconfig
+        env:
+          ARCH: arm64
+          CC: clang-14
+          CLANG_TRIPLE: aarch64-linux-gnu-
+          CROSS_COMPILE: aarch64-linux-gnu-
+          KCFLAGS: -Wno-error
+        run: |
+          cd ksrc
+          make O=out ARCH=arm64 CC=clang-14 dipper_user_defconfig
+
+          if [ "${{ inputs.manual_hook }}" = "true" ]; then
+            HOOK=$'CONFIG_KSU_MANUAL_HOOK=y\nCONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK=y\nCONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK=y'
+          else
+            HOOK='CONFIG_KSU_TRACEPOINT_HOOK=y'
+          fi
+
+          cat >> out/.config <<EOF
+          CONFIG_KSU=y
+          CONFIG_KPROBES=y
+          CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
+          $HOOK
+          EOF
+
+          make O=out ARCH=arm64 CC=clang-14 olddefconfig
+          echo "==== 校验 ===="
+          grep -E "^CONFIG_(KSU|KPROBES|MODULES|KALLSYMS)" out/.config
+
+      - name: 编译内核
+        env:
+          ARCH: arm64
+          CC: clang-14
+          CLANG_TRIPLE: aarch64-linux-gnu-
+          CROSS_COMPILE: aarch64-linux-gnu-
+          KCFLAGS: -Wno-error
+        run: |
+          cd ksrc
+          set -o pipefail
+          make O=out ARCH=arm64 CC=clang-14 -j"$(nproc)" 2>&1 | tee build.log
+          echo "==== 产物 ===="
+          ls -lh out/arch/arm64/boot/
+          test -f out/arch/arm64/boot/Image.gz-dtb \
+            || { echo "::error::没生成 Image.gz-dtb"; tail -60 build.log; exit 1; }
+
+      - name: 打包 AnyKernel3 卡刷包
+        run: |
+          git clone --depth 1 https://github.com/osm0sis/AnyKernel3.git ak3
+          cd ak3
+          rm -rf .git README.md
+          cp ../ksrc/out/arch/arm64/boot/Image.gz-dtb .
+
+          sed -i 's|^kernel.string=.*|kernel.string=BakaSU for dipper|' anykernel.sh
+          sed -i 's|^block=.*|block=/dev/block/bootdevice/by-name/boot;|' anykernel.sh
+          sed -i 's|^device.name1=.*|device.name1=dipper|' anykernel.sh
+          sed -i 's|^do.systemless=.*|do.systemless=0|' anykernel.sh
+          sed -i 's|^do.modules=.*|do.modules=0|' anykernel.sh
+
+          echo "==== anykernel.sh 关键行 ===="
+          grep -nE "kernel.string|device.name1|^block=|do.devicecheck|do.modules|do.systemless" anykernel.sh
+
+          zip -r9 ../BakaSU-dipper-$(date +%Y%m%d).zip . -x '.git/*'
+
+      - name: 上传
+        uses: actions/upload-artifact@v7
+        with:
+          name: bakasu-dipper
+          path: |
+            BakaSU-dipper-*.zip
+            ksrc/out/arch/arm64/boot/Image.gz-dtb
+
+      - name: 失败时保留日志
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-log
+          path: ksrc/build.log
+          if-no-files-found: ignore

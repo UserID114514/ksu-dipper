@@ -1,0 +1,7 @@
+*.zip
+out/
+ksrc/
+ksu/
+ak3/
+*.img
+*.log
