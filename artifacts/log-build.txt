@@ -1,0 +1,930 @@
+﻿2026-11-27T17:29:38.4034175Z Current runner version: '2.338.2'
+2026-11-27T17:29:38.4055864Z ##[group]Runner Image Provisioner
+2026-11-27T17:29:38.4056746Z Hosted Compute Agent
+2026-11-27T17:29:38.4057285Z Version: 20261111.635
+2026-11-27T17:29:38.4057964Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-27T17:29:38.4058628Z Build Date: 2026-11-11T01:49:01Z
+2026-11-27T17:29:38.4059234Z Worker ID: {dee8c203-933a-45a1-bf96-6d150f100639}
+2026-11-27T17:29:38.4059962Z Region: westus3
+2026-11-27T17:29:38.4060480Z Cloud: Azure
+2026-11-27T17:29:38.4061001Z ##[endgroup]
+2026-11-27T17:29:38.4062134Z ##[group]Operating System
+2026-11-27T17:29:38.4062711Z Ubuntu
+2026-11-27T17:29:38.4063402Z 22.04.5
+2026-11-27T17:29:38.4063901Z LTS
+2026-11-27T17:29:38.4064358Z ##[endgroup]
+2026-11-27T17:29:38.4064992Z ##[group]Runner Image
+2026-11-27T17:29:38.4065532Z Image: ubuntu-22.04
+2026-11-27T17:29:38.4066091Z Version: 20261122.372.1
+2026-11-27T17:29:38.4067226Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261122.372/images/ubuntu/Ubuntu2204-Readme.md
+2026-11-27T17:29:38.4068597Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261122.372
+2026-11-27T17:29:38.4069430Z ##[endgroup]
+2026-11-27T17:29:38.4070538Z ##[group]GITHUB_TOKEN Permissions
+2026-11-27T17:29:38.4072126Z Contents: read
+2026-11-27T17:29:38.4072754Z Metadata: read
+2026-11-27T17:29:38.4073444Z Packages: read
+2026-11-27T17:29:38.4074265Z ##[endgroup]
+2026-11-27T17:29:38.4076116Z Secret source: Actions
+2026-11-27T17:29:38.4076980Z Cache mode: write
+2026-11-27T17:29:38.4077698Z Prepare workflow directory
+2026-11-27T17:29:38.4352055Z Prepare all required actions
+2026-11-27T17:29:38.4393544Z Getting action download info
+2026-11-27T17:29:38.7686540Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-27T17:29:38.8759593Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-11-27T17:29:39.0673452Z Complete job name: build
+2026-11-27T17:29:39.1319187Z ##[group]Run sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+2026-11-27T17:29:39.1320045Z [36;1msudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \[0m
+2026-11-27T17:29:39.1320800Z [36;1m            /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true[0m
+2026-11-27T17:29:39.1321415Z [36;1mdf -h /[0m
+2026-11-27T17:29:39.1514902Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:29:39.1515713Z ##[endgroup]
+2026-11-27T17:32:07.4107965Z Filesystem      Size  Used Avail Use% Mounted on
+2026-11-27T17:32:07.4108437Z /dev/root       146G   41G  105G  28% /
+2026-11-27T17:32:07.4280335Z ##[group]Run actions/checkout@v7
+2026-11-27T17:32:07.4280658Z with:
+2026-11-27T17:32:07.4280899Z   repository: UserID114514/ksu-dipper
+2026-11-27T17:32:07.4283157Z   token: ***
+2026-11-27T17:32:07.4283394Z   ssh-strict: true
+2026-11-27T17:32:07.4283628Z   ssh-user: git
+2026-11-27T17:32:07.4283867Z   persist-credentials: true
+2026-11-27T17:32:07.4284123Z   clean: true
+2026-11-27T17:32:07.4284379Z   sparse-checkout-cone-mode: true
+2026-11-27T17:32:07.4284650Z   fetch-depth: 1
+2026-11-27T17:32:07.4284879Z   fetch-tags: false
+2026-11-27T17:32:07.4285112Z   show-progress: true
+2026-11-27T17:32:07.4285351Z   lfs: false
+2026-11-27T17:32:07.4285588Z   submodules: false
+2026-11-27T17:32:07.4285822Z   set-safe-directory: true
+2026-11-27T17:32:07.4286104Z   allow-unsafe-pr-checkout: false
+2026-11-27T17:32:07.4286367Z ##[endgroup]
+2026-11-27T17:32:07.5787031Z Syncing repository: UserID114514/ksu-dipper
+2026-11-27T17:32:07.5788737Z ##[group]Getting Git version info
+2026-11-27T17:32:07.5789363Z Working directory is '/home/runner/work/ksu-dipper/ksu-dipper'
+2026-11-27T17:32:07.5790150Z [command]/usr/bin/git version
+2026-11-27T17:32:07.5847406Z git version 2.56.1
+2026-11-27T17:32:07.5864251Z ##[endgroup]
+2026-11-27T17:32:07.5874945Z Temporarily overriding HOME='/home/runner/work/_temp/c14dc48b-2061-4809-8c77-897d64d79543' before making global git config changes
+2026-11-27T17:32:07.5876170Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T17:32:07.5880558Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ksu-dipper/ksu-dipper
+2026-11-27T17:32:07.5915711Z Deleting the contents of '/home/runner/work/ksu-dipper/ksu-dipper'
+2026-11-27T17:32:07.5918723Z ##[group]Determining repository object format
+2026-11-27T17:32:07.5920195Z ##[endgroup]
+2026-11-27T17:32:07.5920763Z ##[group]Initializing the repository
+2026-11-27T17:32:07.5924692Z [command]/usr/bin/git init /home/runner/work/ksu-dipper/ksu-dipper
+2026-11-27T17:32:07.6011528Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-27T17:32:07.6012501Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-27T17:32:07.6013564Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-27T17:32:07.6014103Z hint: call:
+2026-11-27T17:32:07.6014399Z hint:
+2026-11-27T17:32:07.6014828Z hint: 	git config --global init.defaultBranch <name>
+2026-11-27T17:32:07.6015297Z hint:
+2026-11-27T17:32:07.6015735Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-27T17:32:07.6016437Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-27T17:32:07.6016967Z hint:
+2026-11-27T17:32:07.6017273Z hint: 	git branch -m <name>
+2026-11-27T17:32:07.6017617Z hint:
+2026-11-27T17:32:07.6018042Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-27T17:32:07.6018535Z Initialized empty Git repository in /home/runner/work/ksu-dipper/ksu-dipper/.git/
+2026-11-27T17:32:07.6024533Z [command]/usr/bin/git remote add origin https://github.com/UserID114514/ksu-dipper
+2026-11-27T17:32:07.6058765Z ##[endgroup]
+2026-11-27T17:32:07.6059365Z ##[group]Disabling automatic garbage collection
+2026-11-27T17:32:07.6062684Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-27T17:32:07.6104469Z ##[endgroup]
+2026-11-27T17:32:07.6105426Z ##[group]Setting up auth
+2026-11-27T17:32:07.6105883Z Removing SSH command configuration
+2026-11-27T17:32:07.6114084Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T17:32:07.6149608Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T17:32:07.6460202Z Removing HTTP extra header
+2026-11-27T17:32:07.6467023Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T17:32:07.6500373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T17:32:07.6739908Z Removing includeIf entries pointing to credentials config files
+2026-11-27T17:32:07.6745466Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T17:32:07.6788103Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T17:32:07.7015635Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-27T17:32:07.7060235Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git.path /home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:32:07.7096900Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:32:07.7133291Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:32:07.7167397Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:32:07.7198900Z ##[endgroup]
+2026-11-27T17:32:07.7199380Z ##[group]Fetching the repository
+2026-11-27T17:32:07.7204719Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +35b7a0964682890f2e3bc720d463ec748e117ab4:refs/remotes/origin/main
+2026-11-27T17:32:08.4985208Z From https://github.com/UserID114514/ksu-dipper
+2026-11-27T17:32:08.4986291Z  * [new ref]         35b7a0964682890f2e3bc720d463ec748e117ab4 -> origin/main
+2026-11-27T17:32:08.4992757Z [command]/usr/bin/git branch --list --remote origin/main
+2026-11-27T17:32:08.5021991Z   origin/main
+2026-11-27T17:32:08.5029776Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-11-27T17:32:08.5055586Z 35b7a0964682890f2e3bc720d463ec748e117ab4
+2026-11-27T17:32:08.5058849Z ##[endgroup]
+2026-11-27T17:32:08.5059225Z ##[group]Determining the checkout info
+2026-11-27T17:32:08.5129489Z ##[endgroup]
+2026-11-27T17:32:08.5130073Z [command]/usr/bin/git sparse-checkout disable
+2026-11-27T17:32:08.5144802Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-27T17:32:08.5145944Z ##[group]Checking out the ref
+2026-11-27T17:32:08.5147100Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-27T17:32:08.5492570Z Switched to a new branch 'main'
+2026-11-27T17:32:08.5494548Z branch 'main' set up to track 'origin/main'.
+2026-11-27T17:32:08.5500605Z ##[endgroup]
+2026-11-27T17:32:08.5542415Z [command]/usr/bin/git log -1 --format=%H
+2026-11-27T17:32:08.5571986Z 35b7a0964682890f2e3bc720d463ec748e117ab4
+2026-11-27T17:32:08.5701889Z ##[group]Run sudo apt-get update
+2026-11-27T17:32:08.5702192Z [36;1msudo apt-get update[0m
+2026-11-27T17:32:08.5702467Z [36;1msudo apt-get install -y --no-install-recommends \[0m
+2026-11-27T17:32:08.5702885Z [36;1m  gcc-11-aarch64-linux-gnu gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu \[0m
+2026-11-27T17:32:08.5703557Z [36;1m  bc bison flex libssl-dev libelf-dev zip unzip cpio python3 rsync[0m
+2026-11-27T17:32:08.5703911Z [36;1maarch64-linux-gnu-gcc --version | head -1[0m
+2026-11-27T17:32:08.5756890Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:08.5757125Z ##[endgroup]
+2026-11-27T17:32:08.6716703Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-27T17:32:08.7074239Z Hit:2 http://azure.archive.ubuntu.com/ubuntu jammy InRelease
+2026-11-27T17:32:08.7092354Z Get:6 https://packages.microsoft.com/ubuntu/22.04/prod jammy InRelease [3632 B]
+2026-11-27T17:32:08.7096392Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+2026-11-27T17:32:08.7144548Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+2026-11-27T17:32:08.7154107Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+2026-11-27T17:32:08.8684982Z Get:7 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main amd64 Packages [1177 kB]
+2026-11-27T17:32:08.8871156Z Get:8 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main arm64 Packages [887 kB]
+2026-11-27T17:32:08.8998188Z Get:9 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main armhf Packages [23.6 kB]
+2026-11-27T17:32:08.9038786Z Get:10 https://packages.microsoft.com/ubuntu/22.04/prod jammy/main all Packages [1319 B]
+2026-11-27T17:32:08.9460598Z Get:11 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4025 kB]
+2026-11-27T17:32:08.9635149Z Get:12 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [590 kB]
+2026-11-27T17:32:08.9660157Z Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [6909 kB]
+2026-11-27T17:32:08.9953635Z Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1329 kB]
+2026-11-27T17:32:09.0012154Z Get:15 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1292 kB]
+2026-11-27T17:32:09.0072450Z Get:16 http://azure.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [327 kB]
+2026-11-27T17:32:09.0976509Z Get:17 http://azure.archive.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3754 kB]
+2026-11-27T17:32:09.1126258Z Get:18 http://azure.archive.ubuntu.com/ubuntu jammy-security/main Translation-en [523 kB]
+2026-11-27T17:32:09.1154025Z Get:19 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6659 kB]
+2026-11-27T17:32:09.1434788Z Get:20 http://azure.archive.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1283 kB]
+2026-11-27T17:32:09.1947546Z Get:21 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1060 kB]
+2026-11-27T17:32:09.1993936Z Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-security/universe Translation-en [239 kB]
+2026-11-27T17:32:16.3227953Z Fetched 30.5 MB in 3s (10.6 MB/s)
+2026-11-27T17:32:17.8376659Z Reading package lists...
+2026-11-27T17:32:17.8976741Z Reading package lists...
+2026-11-27T17:32:18.2356278Z Building dependency tree...
+2026-11-27T17:32:18.2366952Z Reading state information...
+2026-11-27T17:32:18.4032791Z bc is already the newest version (1.07.1-3build1).
+2026-11-27T17:32:18.4033400Z bc set to manually installed.
+2026-11-27T17:32:18.4033754Z flex is already the newest version (2.6.4-8build2).
+2026-11-27T17:32:18.4034170Z zip is already the newest version (3.0-12build2).
+2026-11-27T17:32:18.4034659Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.22.04.1).
+2026-11-27T17:32:18.4035181Z cpio is already the newest version (2.13+dfsg-7ubuntu0.2).
+2026-11-27T17:32:18.4035599Z cpio set to manually installed.
+2026-11-27T17:32:18.4036006Z libssl-dev is already the newest version (3.0.2-0ubuntu1.30).
+2026-11-27T17:32:18.4037135Z python3 is already the newest version (3.10.6-1~22.04.1).
+2026-11-27T17:32:18.4037619Z rsync is already the newest version (3.2.7-0ubuntu0.22.04.7).
+2026-11-27T17:32:18.4038095Z unzip is already the newest version (6.0-26ubuntu3.2).
+2026-11-27T17:32:18.4038422Z The following additional packages will be installed:
+2026-11-27T17:32:18.4038786Z   binutils binutils-common binutils-x86-64-linux-gnu cpp-11-aarch64-linux-gnu
+2026-11-27T17:32:18.4039209Z   cpp-aarch64-linux-gnu gcc-11-aarch64-linux-gnu-base gcc-11-cross-base
+2026-11-27T17:32:18.4044015Z   gcc-12-cross-base libasan6-arm64-cross libatomic1-arm64-cross libbinutils
+2026-11-27T17:32:18.4044678Z   libc6-arm64-cross libctf0 libdw1 libelf1 libgcc-11-dev-arm64-cross
+2026-11-27T17:32:18.4045266Z   libgcc-s1-arm64-cross libgomp1-arm64-cross libhwasan0-arm64-cross
+2026-11-27T17:32:18.4045825Z   libitm1-arm64-cross liblsan0-arm64-cross libstdc++6-arm64-cross
+2026-11-27T17:32:18.4046294Z   libtsan0-arm64-cross libubsan1-arm64-cross
+2026-11-27T17:32:18.4048020Z Suggested packages:
+2026-11-27T17:32:18.4048343Z   binutils-doc gcc-11-locales cpp-doc gcc-11-doc manpages-dev
+2026-11-27T17:32:18.4048647Z   gdb-aarch64-linux-gnu gcc-doc
+2026-11-27T17:32:18.4048872Z Recommended packages:
+2026-11-27T17:32:18.4049330Z   libc6-dev-arm64-cross libc6-dev-arm64-cross | libc-dev-arm64-cross
+2026-11-27T17:32:18.4408635Z The following NEW packages will be installed:
+2026-11-27T17:32:18.4409281Z   binutils-aarch64-linux-gnu cpp-11-aarch64-linux-gnu cpp-aarch64-linux-gnu
+2026-11-27T17:32:18.4409955Z   gcc-11-aarch64-linux-gnu gcc-11-aarch64-linux-gnu-base gcc-11-cross-base
+2026-11-27T17:32:18.4410469Z   gcc-12-cross-base gcc-aarch64-linux-gnu libasan6-arm64-cross
+2026-11-27T17:32:18.4410810Z   libatomic1-arm64-cross libc6-arm64-cross libelf-dev
+2026-11-27T17:32:18.4411147Z   libgcc-11-dev-arm64-cross libgcc-s1-arm64-cross libgomp1-arm64-cross
+2026-11-27T17:32:18.4411543Z   libhwasan0-arm64-cross libitm1-arm64-cross liblsan0-arm64-cross
+2026-11-27T17:32:18.4417050Z   libstdc++6-arm64-cross libtsan0-arm64-cross libubsan1-arm64-cross
+2026-11-27T17:32:18.4419749Z The following packages will be upgraded:
+2026-11-27T17:32:18.4421057Z   binutils binutils-common binutils-x86-64-linux-gnu libbinutils libctf0
+2026-11-27T17:32:18.4425297Z   libdw1 libelf1
+2026-11-27T17:32:18.4587995Z 7 upgraded, 21 newly installed, 0 to remove and 37 not upgraded.
+2026-11-27T17:32:18.4588505Z Need to get 46.9 MB of archives.
+2026-11-27T17:32:18.4588797Z After this operation, 149 MB of additional disk space will be used.
+2026-11-27T17:32:18.4589142Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-11-27T17:32:18.4827423Z Get:2 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdw1 amd64 0.186-1ubuntu0.2 [250 kB]
+2026-11-27T17:32:18.4880123Z Get:3 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libelf1 amd64 0.186-1ubuntu0.2 [51.2 kB]
+2026-11-27T17:32:18.4892764Z Get:4 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libctf0 amd64 2.38-4ubuntu2.14 [103 kB]
+2026-11-27T17:32:18.4911482Z Get:5 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 binutils-x86-64-linux-gnu amd64 2.38-4ubuntu2.14 [2328 kB]
+2026-11-27T17:32:18.5302270Z Get:6 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libbinutils amd64 2.38-4ubuntu2.14 [663 kB]
+2026-11-27T17:32:18.5475088Z Get:7 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 binutils amd64 2.38-4ubuntu2.14 [3192 B]
+2026-11-27T17:32:18.5486008Z Get:8 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 binutils-common amd64 2.38-4ubuntu2.14 [223 kB]
+2026-11-27T17:32:18.5517380Z Get:9 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11-aarch64-linux-gnu-base amd64 11.4.0-1ubuntu1~22.04.3cross1 [216 kB]
+2026-11-27T17:32:18.5549891Z Get:10 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 cpp-11-aarch64-linux-gnu amd64 11.4.0-1ubuntu1~22.04.3cross1 [9421 kB]
+2026-11-27T17:32:18.7976522Z Get:11 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 cpp-aarch64-linux-gnu amd64 4:11.2.0-1ubuntu1 [3478 B]
+2026-11-27T17:32:18.7988381Z Get:12 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 binutils-aarch64-linux-gnu amd64 2.38-4ubuntu2.14 [3628 kB]
+2026-11-27T17:32:18.8177176Z Get:13 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11-cross-base all 11.4.0-1ubuntu1~22.04.3cross1 [211 kB]
+2026-11-27T17:32:18.8196664Z Get:14 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-12-cross-base all 12.3.0-1ubuntu1~22.04.3cross1 [211 kB]
+2026-11-27T17:32:18.8367289Z Get:15 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 libc6-arm64-cross all 2.35-0ubuntu1cross3 [1147 kB]
+2026-11-27T17:32:18.8432608Z Get:16 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgcc-s1-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [39.8 kB]
+2026-11-27T17:32:18.8445455Z Get:17 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgomp1-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [122 kB]
+2026-11-27T17:32:18.8462217Z Get:18 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libitm1-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [28.1 kB]
+2026-11-27T17:32:18.8882736Z Get:19 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libatomic1-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [10.6 kB]
+2026-11-27T17:32:18.8893459Z Get:20 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasan6-arm64-cross all 11.4.0-1ubuntu1~22.04.3cross1 [2226 kB]
+2026-11-27T17:32:18.9037906Z Get:21 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 liblsan0-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [1037 kB]
+2026-11-27T17:32:18.9130418Z Get:22 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtsan0-arm64-cross all 11.4.0-1ubuntu1~22.04.3cross1 [2232 kB]
+2026-11-27T17:32:18.9257344Z Get:23 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libstdc++6-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [616 kB]
+2026-11-27T17:32:18.9304230Z Get:24 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libubsan1-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [966 kB]
+2026-11-27T17:32:18.9375722Z Get:25 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libhwasan0-arm64-cross all 12.3.0-1ubuntu1~22.04.3cross1 [1119 kB]
+2026-11-27T17:32:18.9448034Z Get:26 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgcc-11-dev-arm64-cross all 11.4.0-1ubuntu1~22.04.3cross1 [1145 kB]
+2026-11-27T17:32:18.9520988Z Get:27 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11-aarch64-linux-gnu amd64 11.4.0-1ubuntu1~22.04.3cross1 [18.8 MB]
+2026-11-27T17:32:19.2507294Z Get:28 http://azure.archive.ubuntu.com/ubuntu jammy/main amd64 gcc-aarch64-linux-gnu amd64 4:11.2.0-1ubuntu1 [1242 B]
+2026-11-27T17:32:19.2516176Z Get:29 http://azure.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libelf-dev amd64 0.186-1ubuntu0.2 [64.4 kB]
+2026-11-27T17:32:19.5495999Z Fetched 46.9 MB in 1s (58.2 MB/s)
+2026-11-27T17:32:19.6057329Z (Reading database ... 
+2026-11-27T17:32:19.6057609Z (Reading database ... 5%
+2026-11-27T17:32:19.6057837Z (Reading database ... 10%
+2026-11-27T17:32:19.6058049Z (Reading database ... 15%
+2026-11-27T17:32:19.6058239Z (Reading database ... 20%
+2026-11-27T17:32:19.6058446Z (Reading database ... 25%
+2026-11-27T17:32:19.6058636Z (Reading database ... 30%
+2026-11-27T17:32:19.6059215Z (Reading database ... 35%
+2026-11-27T17:32:19.6059452Z (Reading database ... 40%
+2026-11-27T17:32:19.6059641Z (Reading database ... 45%
+2026-11-27T17:32:19.6059828Z (Reading database ... 50%
+2026-11-27T17:32:19.7542068Z (Reading database ... 55%
+2026-11-27T17:32:19.9855377Z (Reading database ... 60%
+2026-11-27T17:32:20.1559022Z (Reading database ... 65%
+2026-11-27T17:32:20.3493456Z (Reading database ... 70%
+2026-11-27T17:32:20.5867230Z (Reading database ... 75%
+2026-11-27T17:32:20.7958232Z (Reading database ... 80%
+2026-11-27T17:32:20.9583250Z (Reading database ... 85%
+2026-11-27T17:32:21.2016565Z (Reading database ... 90%
+2026-11-27T17:32:21.4441601Z (Reading database ... 95%
+2026-11-27T17:32:21.4441911Z (Reading database ... 100%
+2026-11-27T17:32:21.4442204Z (Reading database ... 263455 files and directories currently installed.)
+2026-11-27T17:32:21.4505736Z Preparing to unpack .../00-libdw1_0.186-1ubuntu0.2_amd64.deb ...
+2026-11-27T17:32:21.4544942Z Unpacking libdw1:amd64 (0.186-1ubuntu0.2) over (0.186-1ubuntu0.1) ...
+2026-11-27T17:32:21.5121399Z Preparing to unpack .../01-libelf1_0.186-1ubuntu0.2_amd64.deb ...
+2026-11-27T17:32:21.5139396Z Unpacking libelf1:amd64 (0.186-1ubuntu0.2) over (0.186-1ubuntu0.1) ...
+2026-11-27T17:32:21.5546281Z Preparing to unpack .../02-libctf0_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:21.5564763Z Unpacking libctf0:amd64 (2.38-4ubuntu2.14) over (2.38-4ubuntu2.12) ...
+2026-11-27T17:32:21.5993691Z Preparing to unpack .../03-binutils-x86-64-linux-gnu_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:21.6007066Z Unpacking binutils-x86-64-linux-gnu (2.38-4ubuntu2.14) over (2.38-4ubuntu2.12) ...
+2026-11-27T17:32:21.7393536Z Preparing to unpack .../04-libbinutils_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:21.7410519Z Unpacking libbinutils:amd64 (2.38-4ubuntu2.14) over (2.38-4ubuntu2.12) ...
+2026-11-27T17:32:21.7930831Z Preparing to unpack .../05-binutils_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:21.7946026Z Unpacking binutils (2.38-4ubuntu2.14) over (2.38-4ubuntu2.12) ...
+2026-11-27T17:32:21.8374785Z Preparing to unpack .../06-binutils-common_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:21.8391326Z Unpacking binutils-common:amd64 (2.38-4ubuntu2.14) over (2.38-4ubuntu2.12) ...
+2026-11-27T17:32:21.8676601Z Selecting previously unselected package gcc-11-aarch64-linux-gnu-base:amd64.
+2026-11-27T17:32:21.8870373Z Preparing to unpack .../07-gcc-11-aarch64-linux-gnu-base_11.4.0-1ubuntu1~22.04.3cross1_amd64.deb ...
+2026-11-27T17:32:21.8875922Z Unpacking gcc-11-aarch64-linux-gnu-base:amd64 (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:21.9077187Z Selecting previously unselected package cpp-11-aarch64-linux-gnu.
+2026-11-27T17:32:21.9266432Z Preparing to unpack .../08-cpp-11-aarch64-linux-gnu_11.4.0-1ubuntu1~22.04.3cross1_amd64.deb ...
+2026-11-27T17:32:21.9298013Z Unpacking cpp-11-aarch64-linux-gnu (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.1548229Z Selecting previously unselected package cpp-aarch64-linux-gnu.
+2026-11-27T17:32:22.1738518Z Preparing to unpack .../09-cpp-aarch64-linux-gnu_4%3a11.2.0-1ubuntu1_amd64.deb ...
+2026-11-27T17:32:22.1744944Z Unpacking cpp-aarch64-linux-gnu (4:11.2.0-1ubuntu1) ...
+2026-11-27T17:32:22.1947594Z Selecting previously unselected package binutils-aarch64-linux-gnu.
+2026-11-27T17:32:22.2137677Z Preparing to unpack .../10-binutils-aarch64-linux-gnu_2.38-4ubuntu2.14_amd64.deb ...
+2026-11-27T17:32:22.2144582Z Unpacking binutils-aarch64-linux-gnu (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:22.3608791Z Selecting previously unselected package gcc-11-cross-base.
+2026-11-27T17:32:22.3800044Z Preparing to unpack .../11-gcc-11-cross-base_11.4.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.3806213Z Unpacking gcc-11-cross-base (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.4006941Z Selecting previously unselected package gcc-12-cross-base.
+2026-11-27T17:32:22.4195999Z Preparing to unpack .../12-gcc-12-cross-base_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.4202827Z Unpacking gcc-12-cross-base (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.4437153Z Selecting previously unselected package libc6-arm64-cross.
+2026-11-27T17:32:22.4626854Z Preparing to unpack .../13-libc6-arm64-cross_2.35-0ubuntu1cross3_all.deb ...
+2026-11-27T17:32:22.4633940Z Unpacking libc6-arm64-cross (2.35-0ubuntu1cross3) ...
+2026-11-27T17:32:22.4952277Z Selecting previously unselected package libgcc-s1-arm64-cross.
+2026-11-27T17:32:22.5142882Z Preparing to unpack .../14-libgcc-s1-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.5150028Z Unpacking libgcc-s1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.5342878Z Selecting previously unselected package libgomp1-arm64-cross.
+2026-11-27T17:32:22.5533445Z Preparing to unpack .../15-libgomp1-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.5539620Z Unpacking libgomp1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.5826195Z Selecting previously unselected package libitm1-arm64-cross.
+2026-11-27T17:32:22.6017101Z Preparing to unpack .../16-libitm1-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.6024028Z Unpacking libitm1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.6218676Z Selecting previously unselected package libatomic1-arm64-cross.
+2026-11-27T17:32:22.6407680Z Preparing to unpack .../17-libatomic1-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.6414180Z Unpacking libatomic1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.6604965Z Selecting previously unselected package libasan6-arm64-cross.
+2026-11-27T17:32:22.6795814Z Preparing to unpack .../18-libasan6-arm64-cross_11.4.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.6801716Z Unpacking libasan6-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.7617954Z Selecting previously unselected package liblsan0-arm64-cross.
+2026-11-27T17:32:22.7808284Z Preparing to unpack .../19-liblsan0-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.7814518Z Unpacking liblsan0-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.8140866Z Selecting previously unselected package libtsan0-arm64-cross.
+2026-11-27T17:32:22.8329862Z Preparing to unpack .../20-libtsan0-arm64-cross_11.4.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.8337088Z Unpacking libtsan0-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.9101869Z Selecting previously unselected package libstdc++6-arm64-cross.
+2026-11-27T17:32:22.9293790Z Preparing to unpack .../21-libstdc++6-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.9301154Z Unpacking libstdc++6-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:22.9638402Z Selecting previously unselected package libubsan1-arm64-cross.
+2026-11-27T17:32:22.9829631Z Preparing to unpack .../22-libubsan1-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:22.9836311Z Unpacking libubsan1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.0231554Z Selecting previously unselected package libhwasan0-arm64-cross.
+2026-11-27T17:32:23.0425393Z Preparing to unpack .../23-libhwasan0-arm64-cross_12.3.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:23.0431857Z Unpacking libhwasan0-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.0835773Z Selecting previously unselected package libgcc-11-dev-arm64-cross.
+2026-11-27T17:32:23.1026833Z Preparing to unpack .../24-libgcc-11-dev-arm64-cross_11.4.0-1ubuntu1~22.04.3cross1_all.deb ...
+2026-11-27T17:32:23.1033271Z Unpacking libgcc-11-dev-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.1839831Z Selecting previously unselected package gcc-11-aarch64-linux-gnu.
+2026-11-27T17:32:23.2028712Z Preparing to unpack .../25-gcc-11-aarch64-linux-gnu_11.4.0-1ubuntu1~22.04.3cross1_amd64.deb ...
+2026-11-27T17:32:23.2061368Z Unpacking gcc-11-aarch64-linux-gnu (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.6988315Z Selecting previously unselected package gcc-aarch64-linux-gnu.
+2026-11-27T17:32:23.7179732Z Preparing to unpack .../26-gcc-aarch64-linux-gnu_4%3a11.2.0-1ubuntu1_amd64.deb ...
+2026-11-27T17:32:23.7378174Z Unpacking gcc-aarch64-linux-gnu (4:11.2.0-1ubuntu1) ...
+2026-11-27T17:32:23.7574801Z Selecting previously unselected package libelf-dev:amd64.
+2026-11-27T17:32:23.7763731Z Preparing to unpack .../27-libelf-dev_0.186-1ubuntu0.2_amd64.deb ...
+2026-11-27T17:32:23.7770224Z Unpacking libelf-dev:amd64 (0.186-1ubuntu0.2) ...
+2026-11-27T17:32:23.8447066Z Setting up gcc-11-aarch64-linux-gnu-base:amd64 (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8465259Z Setting up gcc-12-cross-base (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8480762Z Setting up binutils-common:amd64 (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:23.8494871Z Setting up binutils-aarch64-linux-gnu (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:23.8509044Z Setting up libc6-arm64-cross (2.35-0ubuntu1cross3) ...
+2026-11-27T17:32:23.8523481Z Setting up libitm1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8536705Z Setting up cpp-11-aarch64-linux-gnu (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8550242Z Setting up gcc-11-cross-base (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8564602Z Setting up libbinutils:amd64 (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:23.8578723Z Setting up libelf1:amd64 (0.186-1ubuntu0.2) ...
+2026-11-27T17:32:23.8593097Z Setting up libgcc-s1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8607330Z Setting up libctf0:amd64 (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:23.8622102Z Setting up libatomic1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8636360Z Setting up liblsan0-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8649639Z Setting up libdw1:amd64 (0.186-1ubuntu0.2) ...
+2026-11-27T17:32:23.8664687Z Setting up libgomp1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8678976Z Setting up libasan6-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8692113Z Setting up libtsan0-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8705357Z Setting up libhwasan0-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8717968Z Setting up libstdc++6-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:23.8730966Z Setting up cpp-aarch64-linux-gnu (4:11.2.0-1ubuntu1) ...
+2026-11-27T17:32:23.8744095Z Setting up libelf-dev:amd64 (0.186-1ubuntu0.2) ...
+2026-11-27T17:32:24.2195967Z Setting up binutils-x86-64-linux-gnu (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:24.2208660Z Setting up libubsan1-arm64-cross (12.3.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:24.2221467Z Setting up binutils (2.38-4ubuntu2.14) ...
+2026-11-27T17:32:24.2234681Z Setting up libgcc-11-dev-arm64-cross (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:24.2265362Z Setting up gcc-11-aarch64-linux-gnu (11.4.0-1ubuntu1~22.04.3cross1) ...
+2026-11-27T17:32:24.2279547Z Setting up gcc-aarch64-linux-gnu (4:11.2.0-1ubuntu1) ...
+2026-11-27T17:32:24.2298724Z Processing triggers for man-db (2.10.2-1) ...
+2026-11-27T17:32:24.2319014Z Not building database; man-db/auto-update is not 'true'.
+2026-11-27T17:32:24.2329584Z Processing triggers for libc-bin (2.35-0ubuntu3.18) ...
+2026-11-27T17:32:27.0972825Z 
+2026-11-27T17:32:27.0973523Z Running kernel seems to be up-to-date.
+2026-11-27T17:32:27.0973847Z 
+2026-11-27T17:32:27.0973970Z Services to be restarted:
+2026-11-27T17:32:27.1020240Z  systemctl restart packagekit.service
+2026-11-27T17:32:27.1020540Z 
+2026-11-27T17:32:27.1021691Z No containers need to be restarted.
+2026-11-27T17:32:27.1021860Z 
+2026-11-27T17:32:27.1022064Z No user sessions are running outdated binaries.
+2026-11-27T17:32:27.1022412Z 
+2026-11-27T17:32:27.1022684Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-11-27T17:32:29.0225655Z aarch64-linux-gnu-gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+2026-11-27T17:32:29.0277797Z ##[group]Run git clone --depth 1 -b dipper-q-oss \
+2026-11-27T17:32:29.0278136Z [36;1mgit clone --depth 1 -b dipper-q-oss \[0m
+2026-11-27T17:32:29.0278476Z [36;1m  https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git ksrc[0m
+2026-11-27T17:32:29.0278791Z [36;1mgit clone --depth 1 -b "main" \[0m
+2026-11-27T17:32:29.0279065Z [36;1m  https://github.com/Baka-SU/BakaSU.git ksu[0m
+2026-11-27T17:32:29.0279381Z [36;1mecho "KSU commit: $(git -C ksu rev-parse --short HEAD)"[0m
+2026-11-27T17:32:29.0279692Z [36;1mhead -4 ksrc/Makefile[0m
+2026-11-27T17:32:29.0333379Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:29.0333601Z ##[endgroup]
+2026-11-27T17:32:29.0412851Z Cloning into 'ksrc'...
+2026-11-27T17:32:39.7240714Z Updating files:  34% (21173/61272)
+2026-11-27T17:32:39.7533539Z Updating files:  35% (21446/61272)
+2026-11-27T17:32:39.7854598Z Updating files:  36% (22058/61272)
+2026-11-27T17:32:39.8200349Z Updating files:  37% (22671/61272)
+2026-11-27T17:32:39.8617065Z Updating files:  38% (23284/61272)
+2026-11-27T17:32:39.9169960Z Updating files:  39% (23897/61272)
+2026-11-27T17:32:39.9591087Z Updating files:  40% (24509/61272)
+2026-11-27T17:32:39.9983545Z Updating files:  41% (25122/61272)
+2026-11-27T17:32:40.0424905Z Updating files:  42% (25735/61272)
+2026-11-27T17:32:40.1357983Z Updating files:  43% (26347/61272)
+2026-11-27T17:32:40.1878452Z Updating files:  44% (26960/61272)
+2026-11-27T17:32:40.2174516Z Updating files:  45% (27573/61272)
+2026-11-27T17:32:40.2590103Z Updating files:  46% (28186/61272)
+2026-11-27T17:32:40.3039765Z Updating files:  47% (28798/61272)
+2026-11-27T17:32:40.3522684Z Updating files:  48% (29411/61272)
+2026-11-27T17:32:40.4176995Z Updating files:  49% (30024/61272)
+2026-11-27T17:32:40.4689796Z Updating files:  50% (30636/61272)
+2026-11-27T17:32:40.5236399Z Updating files:  51% (31249/61272)
+2026-11-27T17:32:40.5715248Z Updating files:  52% (31862/61272)
+2026-11-27T17:32:40.6210724Z Updating files:  53% (32475/61272)
+2026-11-27T17:32:40.6642333Z Updating files:  54% (33087/61272)
+2026-11-27T17:32:40.6983091Z Updating files:  55% (33700/61272)
+2026-11-27T17:32:40.7111644Z Updating files:  56% (34313/61272)
+2026-11-27T17:32:40.7399880Z Updating files:  56% (34458/61272)
+2026-11-27T17:32:40.7869483Z Updating files:  57% (34926/61272)
+2026-11-27T17:32:40.8335442Z Updating files:  58% (35538/61272)
+2026-11-27T17:32:40.8858499Z Updating files:  59% (36151/61272)
+2026-11-27T17:32:40.9587497Z Updating files:  60% (36764/61272)
+2026-11-27T17:32:41.0307749Z Updating files:  61% (37376/61272)
+2026-11-27T17:32:41.0896017Z Updating files:  62% (37989/61272)
+2026-11-27T17:32:41.1530578Z Updating files:  63% (38602/61272)
+2026-11-27T17:32:41.2034007Z Updating files:  64% (39215/61272)
+2026-11-27T17:32:41.2464776Z Updating files:  65% (39827/61272)
+2026-11-27T17:32:41.3066245Z Updating files:  66% (40440/61272)
+2026-11-27T17:32:41.3550714Z Updating files:  67% (41053/61272)
+2026-11-27T17:32:41.4144114Z Updating files:  68% (41665/61272)
+2026-11-27T17:32:41.4881779Z Updating files:  69% (42278/61272)
+2026-11-27T17:32:41.5330943Z Updating files:  70% (42891/61272)
+2026-11-27T17:32:41.5747005Z Updating files:  71% (43504/61272)
+2026-11-27T17:32:41.6193773Z Updating files:  72% (44116/61272)
+2026-11-27T17:32:41.6643821Z Updating files:  73% (44729/61272)
+2026-11-27T17:32:41.7114646Z Updating files:  74% (45342/61272)
+2026-11-27T17:32:41.7251844Z Updating files:  74% (45802/61272)
+2026-11-27T17:32:41.7723999Z Updating files:  75% (45954/61272)
+2026-11-27T17:32:41.8246181Z Updating files:  76% (46567/61272)
+2026-11-27T17:32:41.8997843Z Updating files:  77% (47180/61272)
+2026-11-27T17:32:41.9496127Z Updating files:  78% (47793/61272)
+2026-11-27T17:32:42.0045473Z Updating files:  79% (48405/61272)
+2026-11-27T17:32:42.0450775Z Updating files:  80% (49018/61272)
+2026-11-27T17:32:42.0730923Z Updating files:  81% (49631/61272)
+2026-11-27T17:32:42.1049740Z Updating files:  82% (50244/61272)
+2026-11-27T17:32:42.1392542Z Updating files:  83% (50856/61272)
+2026-11-27T17:32:42.1693813Z Updating files:  84% (51469/61272)
+2026-11-27T17:32:42.2018252Z Updating files:  85% (52082/61272)
+2026-11-27T17:32:42.2330938Z Updating files:  86% (52694/61272)
+2026-11-27T17:32:42.2633909Z Updating files:  87% (53307/61272)
+2026-11-27T17:32:42.3090837Z Updating files:  88% (53920/61272)
+2026-11-27T17:32:42.3565358Z Updating files:  89% (54533/61272)
+2026-11-27T17:32:42.4053938Z Updating files:  90% (55145/61272)
+2026-11-27T17:32:42.4496714Z Updating files:  91% (55758/61272)
+2026-11-27T17:32:42.4919541Z Updating files:  92% (56371/61272)
+2026-11-27T17:32:42.5297355Z Updating files:  93% (56983/61272)
+2026-11-27T17:32:42.5765122Z Updating files:  94% (57596/61272)
+2026-11-27T17:32:42.6316027Z Updating files:  95% (58209/61272)
+2026-11-27T17:32:42.6679775Z Updating files:  96% (58822/61272)
+2026-11-27T17:32:42.6966619Z Updating files:  97% (59434/61272)
+2026-11-27T17:32:42.7112806Z Updating files:  98% (60047/61272)
+2026-11-27T17:32:42.7420267Z Updating files:  98% (60335/61272)
+2026-11-27T17:32:42.7672191Z Updating files:  99% (60660/61272)
+2026-11-27T17:32:42.7672583Z Updating files: 100% (61272/61272)
+2026-11-27T17:32:42.7672887Z Updating files: 100% (61272/61272), done.
+2026-11-27T17:32:42.8216343Z Cloning into 'ksu'...
+2026-11-27T17:32:44.0347807Z KSU commit: cac1e79
+2026-11-27T17:32:44.0356751Z VERSION = 4
+2026-11-27T17:32:44.0357033Z PATCHLEVEL = 9
+2026-11-27T17:32:44.0357224Z SUBLEVEL = 186
+2026-11-27T17:32:44.0357396Z EXTRAVERSION =
+2026-11-27T17:32:44.0500313Z ##[group]Run ln -sfn ../../ksu/kernel ksrc/drivers/kernelsu
+2026-11-27T17:32:44.0500690Z [36;1mln -sfn ../../ksu/kernel ksrc/drivers/kernelsu[0m
+2026-11-27T17:32:44.0500981Z [36;1mgrep -q "kernelsu" ksrc/drivers/Makefile \[0m
+2026-11-27T17:32:44.0501296Z [36;1m  || echo 'obj-$(CONFIG_KSU) += kernelsu/' >> ksrc/drivers/Makefile[0m
+2026-11-27T17:32:44.0501648Z [36;1mgrep -q 'drivers/kernelsu/Kconfig' ksrc/drivers/Kconfig \[0m
+2026-11-27T17:32:44.0502029Z [36;1m  || sed -i '/endmenu/i source "drivers/kernelsu/Kconfig"' ksrc/drivers/Kconfig[0m
+2026-11-27T17:32:44.0502371Z [36;1mtail -3 ksrc/drivers/Makefile[0m
+2026-11-27T17:32:44.0502614Z [36;1mgrep -n kernelsu ksrc/drivers/Kconfig[0m
+2026-11-27T17:32:44.0553623Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:44.0553856Z ##[endgroup]
+2026-11-27T17:32:44.1555071Z obj-$(CONFIG_TEE)		+= tee/
+2026-11-27T17:32:44.1555429Z obj-$(CONFIG_HALLS)		+= halls/
+2026-11-27T17:32:44.1555723Z obj-$(CONFIG_KSU) += kernelsu/
+2026-11-27T17:32:44.1568811Z 219:source "drivers/kernelsu/Kconfig"
+2026-11-27T17:32:44.1687477Z ##[group]Run cd ksrc
+2026-11-27T17:32:44.1687789Z [36;1mcd ksrc[0m
+2026-11-27T17:32:44.1688222Z [36;1m# gcc 10+ 默认 -fno-common，老内核的 tentative definition 会重复定义[0m
+2026-11-27T17:32:44.1688687Z [36;1mcp Makefile /tmp/Makefile.bak[0m
+2026-11-27T17:32:44.1689166Z [36;1msed -i 's/^HOSTCFLAGS\([[:space:]]*\):=/HOSTCFLAGS\1:= -fcommon/' Makefile[0m
+2026-11-27T17:32:44.1689661Z [36;1mgrep -n "^HOSTCFLAGS" Makefile[0m
+2026-11-27T17:32:44.1742760Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:44.1743063Z ##[endgroup]
+2026-11-27T17:32:44.2091355Z 306:HOSTCFLAGS   := -fcommon -Wall -Wmissing-prototypes -Wstrict-prototypes -O2 -fomit-frame-pointer -std=gnu89
+2026-11-27T17:32:44.2186756Z ##[group]Run set -e
+2026-11-27T17:32:44.2187001Z [36;1mset -e[0m
+2026-11-27T17:32:44.2187175Z [36;1mcd ksrc[0m
+2026-11-27T17:32:44.2187458Z [36;1mexport CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error -fcommon"[0m
+2026-11-27T17:32:44.2187879Z [36;1mmake O=out ARCH=arm64 CC=aarch64-linux-gnu-gcc dipper_user_defconfig[0m
+2026-11-27T17:32:44.2188187Z [36;1m[0m
+2026-11-27T17:32:44.2188364Z [36;1mcat >> out/.config <<EOF[0m
+2026-11-27T17:32:44.2188574Z [36;1mCONFIG_KSU=y[0m
+2026-11-27T17:32:44.2188767Z [36;1mCONFIG_KPROBES=y[0m
+2026-11-27T17:32:44.2188984Z [36;1mCONFIG_KSU_MULTI_MANAGER_SUPPORT=y[0m
+2026-11-27T17:32:44.2189227Z [36;1mCONFIG_KSU_MANUAL_HOOK=y[0m
+2026-11-27T17:32:44.2189472Z [36;1mCONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK=y[0m
+2026-11-27T17:32:44.2189744Z [36;1mCONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK=y[0m
+2026-11-27T17:32:44.2189998Z [36;1mEOF[0m
+2026-11-27T17:32:44.2190165Z [36;1m[0m
+2026-11-27T17:32:44.2190412Z [36;1mmake O=out ARCH=arm64 CC=aarch64-linux-gnu-gcc olddefconfig[0m
+2026-11-27T17:32:44.2190708Z [36;1mecho "==== 校验 ===="[0m
+2026-11-27T17:32:44.2191025Z [36;1mgrep -E "^CONFIG_(KSU|KPROBES|MODULES|KALLSYMS|CC_STACKPROTECTOR)" out/.config[0m
+2026-11-27T17:32:44.2242723Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:44.2243040Z ##[endgroup]
+2026-11-27T17:32:44.2467295Z make[1]: Entering directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:32:44.3381551Z   HOSTCC  scripts/basic/fixdep
+2026-11-27T17:32:44.5064439Z   GEN     ./Makefile
+2026-11-27T17:32:44.9638262Z   HOSTCC  scripts/kconfig/conf.o
+2026-11-27T17:32:45.1513547Z   SHIPPED scripts/kconfig/zconf.tab.c
+2026-11-27T17:32:45.1529692Z   SHIPPED scripts/kconfig/zconf.lex.c
+2026-11-27T17:32:45.1546256Z   SHIPPED scripts/kconfig/zconf.hash.c
+2026-11-27T17:32:45.2584836Z   HOSTCC  scripts/kconfig/zconf.tab.o
+2026-11-27T17:32:46.2813239Z   HOSTLD  scripts/kconfig/conf
+2026-11-27T17:32:46.3969289Z #
+2026-11-27T17:32:46.3969687Z # configuration written to .config
+2026-11-27T17:32:46.3969999Z #
+2026-11-27T17:32:46.3984453Z make[1]: Leaving directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:32:46.4049561Z make[1]: Entering directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:32:46.4730349Z   GEN     ./Makefile
+2026-11-27T17:32:46.5487276Z scripts/kconfig/conf  --olddefconfig Kconfig
+2026-11-27T17:32:46.6290649Z .config:5583:warning: override: reassigning to symbol KSU
+2026-11-27T17:32:46.6291256Z .config:5584:warning: override: reassigning to symbol KPROBES
+2026-11-27T17:32:46.6291907Z .config:5585:warning: override: reassigning to symbol KSU_MULTI_MANAGER_SUPPORT
+2026-11-27T17:32:46.6292560Z .config:5586:warning: override: reassigning to symbol KSU_MANUAL_HOOK
+2026-11-27T17:32:46.6293314Z .config:5586:warning: override: KSU_MANUAL_HOOK changes choice state
+2026-11-27T17:32:46.6400879Z #
+2026-11-27T17:32:46.6401271Z # configuration written to .config
+2026-11-27T17:32:46.6401600Z #
+2026-11-27T17:32:46.6416102Z make[1]: Leaving directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:32:46.6420580Z ==== 校验 ====
+2026-11-27T17:32:46.6437886Z CONFIG_KALLSYMS=y
+2026-11-27T17:32:46.6438208Z CONFIG_KALLSYMS_ALL=y
+2026-11-27T17:32:46.6438431Z CONFIG_KALLSYMS_BASE_RELATIVE=y
+2026-11-27T17:32:46.6438651Z CONFIG_KPROBES=y
+2026-11-27T17:32:46.6438931Z CONFIG_CC_STACKPROTECTOR=y
+2026-11-27T17:32:46.6439244Z CONFIG_CC_STACKPROTECTOR_STRONG=y
+2026-11-27T17:32:46.6439582Z CONFIG_MODULES_USE_ELF_RELA=y
+2026-11-27T17:32:46.6439876Z CONFIG_MODULES=y
+2026-11-27T17:32:46.6440132Z CONFIG_MODULES_TREE_LOOKUP=y
+2026-11-27T17:32:46.6440429Z CONFIG_KSU=y
+2026-11-27T17:32:46.6440738Z CONFIG_KSU_FULL_NAME_FORMAT="%TAG_NAME%-%COMMIT_SHA%"
+2026-11-27T17:32:46.6441148Z CONFIG_KSU_MULTI_MANAGER_SUPPORT=y
+2026-11-27T17:32:46.6441481Z CONFIG_KSU_MANUAL_HOOK=y
+2026-11-27T17:32:46.6441788Z CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK=y
+2026-11-27T17:32:46.6442503Z CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK=y
+2026-11-27T17:32:46.6443243Z CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK=y
+2026-11-27T17:32:46.6474090Z ##[group]Run set -o pipefail
+2026-11-27T17:32:46.6474361Z [36;1mset -o pipefail[0m
+2026-11-27T17:32:46.6474564Z [36;1mcd ksrc[0m
+2026-11-27T17:32:46.6474851Z [36;1mexport CROSS_COMPILE=aarch64-linux-gnu- KCFLAGS="-Wno-error -fcommon"[0m
+2026-11-27T17:32:46.6475296Z [36;1mmake O=out ARCH=arm64 CC=aarch64-linux-gnu-gcc -j"$(nproc)" 2>&1 | tee ../build.log[0m
+2026-11-27T17:32:46.6475637Z [36;1mecho "==== 产物 ===="[0m
+2026-11-27T17:32:46.6475870Z [36;1mls -lh out/arch/arm64/boot/ || true[0m
+2026-11-27T17:32:46.6476155Z [36;1mtest -f out/arch/arm64/boot/Image.gz-dtb \[0m
+2026-11-27T17:32:46.6476493Z [36;1m  || { echo "::error::没生成 Image.gz-dtb"; tail -80 ../build.log; exit 1; }[0m
+2026-11-27T17:32:46.6526542Z shell: /usr/bin/bash -e {0}
+2026-11-27T17:32:46.6526776Z ##[endgroup]
+2026-11-27T17:32:46.6655890Z make[1]: Entering directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:32:47.2738913Z   GEN     ./Makefile
+2026-11-27T17:32:47.4458121Z scripts/kconfig/conf  --silentoldconfig Kconfig
+2026-11-27T17:32:48.1877449Z   CHK     include/config/kernel.release
+2026-11-27T17:32:48.1979879Z   GEN     ./Makefile
+2026-11-27T17:32:48.2040951Z   WRAP    arch/arm64/include/generated/asm/bugs.h
+2026-11-27T17:32:48.2047742Z   WRAP    arch/arm64/include/generated/asm/clkdev.h
+2026-11-27T17:32:48.2050464Z   WRAP    arch/arm64/include/generated/asm/cputime.h
+2026-11-27T17:32:48.2065785Z   WRAP    arch/arm64/include/generated/asm/delay.h
+2026-11-27T17:32:48.2083755Z   WRAP    arch/arm64/include/generated/asm/div64.h
+2026-11-27T17:32:48.2094864Z   WRAP    arch/arm64/include/generated/asm/dma.h
+2026-11-27T17:32:48.2095540Z   WRAP    arch/arm64/include/generated/asm/dma-contiguous.h
+2026-11-27T17:32:48.2096215Z   WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+2026-11-27T17:32:48.2096794Z   CHK     include/generated/uapi/linux/version.h
+2026-11-27T17:32:48.2097423Z   WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+2026-11-27T17:32:48.2098366Z   WRAP    arch/arm64/include/generated/asm/errno.h
+2026-11-27T17:32:48.2113974Z   WRAP    arch/arm64/include/generated/asm/hw_irq.h
+2026-11-27T17:32:48.2127058Z   UPD     include/generated/uapi/linux/version.h
+2026-11-27T17:32:48.2127683Z   WRAP    arch/arm64/include/generated/asm/ioctl.h
+2026-11-27T17:32:48.2139880Z   WRAP    arch/arm64/include/generated/asm/ioctls.h
+2026-11-27T17:32:48.2148697Z   WRAP    arch/arm64/include/generated/asm/ipcbuf.h
+2026-11-27T17:32:48.2157468Z   WRAP    arch/arm64/include/generated/asm/irq_regs.h
+2026-11-27T17:32:48.2167296Z   WRAP    arch/arm64/include/generated/asm/kdebug.h
+2026-11-27T17:32:48.2206667Z   WRAP    arch/arm64/include/generated/asm/kmap_types.h
+2026-11-27T17:32:48.2241773Z   WRAP    arch/arm64/include/generated/asm/kvm_para.h
+2026-11-27T17:32:48.2242473Z   WRAP    arch/arm64/include/generated/asm/local.h
+2026-11-27T17:32:48.2324032Z   WRAP    arch/arm64/include/generated/asm/local64.h
+2026-11-27T17:32:48.2387103Z   WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+2026-11-27T17:32:48.2442093Z   WRAP    arch/arm64/include/generated/asm/mm-arch-hooks.h
+2026-11-27T17:32:48.2448219Z   WRAP    arch/arm64/include/generated/asm/mman.h
+2026-11-27T17:32:48.2448761Z   WRAP    arch/arm64/include/generated/asm/msgbuf.h
+2026-11-27T17:32:48.2449293Z   WRAP    arch/arm64/include/generated/asm/msi.h
+2026-11-27T17:32:48.2449859Z   WRAP    arch/arm64/include/generated/asm/mutex.h
+2026-11-27T17:32:48.2450384Z   WRAP    arch/arm64/include/generated/asm/poll.h
+2026-11-27T17:32:48.2450914Z   WRAP    arch/arm64/include/generated/asm/preempt.h
+2026-11-27T17:32:48.2451454Z   WRAP    arch/arm64/include/generated/asm/resource.h
+2026-11-27T17:32:48.2451979Z   WRAP    arch/arm64/include/generated/asm/qrwlock.h
+2026-11-27T17:32:48.2452496Z   WRAP    arch/arm64/include/generated/asm/rwsem.h
+2026-11-27T17:32:48.2453150Z   WRAP    arch/arm64/include/generated/asm/segment.h
+2026-11-27T17:32:48.2454264Z   WRAP    arch/arm64/include/generated/asm/sembuf.h
+2026-11-27T17:32:48.2455087Z   WRAP    arch/arm64/include/generated/asm/serial.h
+2026-11-27T17:32:48.2462839Z   WRAP    arch/arm64/include/generated/asm/shmbuf.h
+2026-11-27T17:32:48.2513844Z   WRAP    arch/arm64/include/generated/asm/simd.h
+2026-11-27T17:32:48.2583597Z   HOSTCC  scripts/basic/fixdep
+2026-11-27T17:32:48.2714070Z   WRAP    arch/arm64/include/generated/asm/sizes.h
+2026-11-27T17:32:48.2736572Z   WRAP    arch/arm64/include/generated/asm/socket.h
+2026-11-27T17:32:48.2825746Z   WRAP    arch/arm64/include/generated/asm/sockios.h
+2026-11-27T17:32:48.2853729Z   WRAP    arch/arm64/include/generated/asm/swab.h
+2026-11-27T17:32:48.2873731Z   WRAP    arch/arm64/include/generated/asm/switch_to.h
+2026-11-27T17:32:48.2893574Z   WRAP    arch/arm64/include/generated/asm/termbits.h
+2026-11-27T17:32:48.2894132Z   WRAP    arch/arm64/include/generated/asm/termios.h
+2026-11-27T17:32:48.2894535Z   WRAP    arch/arm64/include/generated/asm/trace_clock.h
+2026-11-27T17:32:48.2894964Z   WRAP    arch/arm64/include/generated/asm/types.h
+2026-11-27T17:32:48.2895386Z   WRAP    arch/arm64/include/generated/asm/unaligned.h
+2026-11-27T17:32:48.2895776Z   WRAP    arch/arm64/include/generated/asm/user.h
+2026-11-27T17:32:48.2896147Z   WRAP    arch/arm64/include/generated/asm/vga.h
+2026-11-27T17:32:48.2896530Z   WRAP    arch/arm64/include/generated/asm/xor.h
+2026-11-27T17:32:48.2940821Z   WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+2026-11-27T17:32:48.4087128Z   HOSTCC  scripts/basic/bin2c
+2026-11-27T17:32:48.8600345Z   UPD     include/config/kernel.release
+2026-11-27T17:32:48.9945660Z   Using .. as source for kernel
+2026-11-27T17:32:49.0161228Z   CHK     include/generated/utsrelease.h
+2026-11-27T17:32:49.0200119Z   UPD     include/generated/utsrelease.h
+2026-11-27T17:32:49.0510051Z   HOSTCC  scripts/dtc/dtc.o
+2026-11-27T17:32:49.0889420Z   HOSTCC  scripts/genksyms/genksyms.o
+2026-11-27T17:32:49.1399622Z   HOSTCC  scripts/dtc/flattree.o
+2026-11-27T17:32:49.2953179Z   SHIPPED scripts/genksyms/parse.tab.c
+2026-11-27T17:32:49.2983858Z   SHIPPED scripts/genksyms/lex.lex.c
+2026-11-27T17:32:49.3013775Z   SHIPPED scripts/genksyms/keywords.hash.c
+2026-11-27T17:32:49.3026876Z   SHIPPED scripts/genksyms/parse.tab.h
+2026-11-27T17:32:49.3048536Z   HOSTCC  scripts/genksyms/parse.tab.o
+2026-11-27T17:32:49.3063893Z   CC      scripts/mod/empty.o
+2026-11-27T17:32:49.3329409Z   HOSTCC  scripts/mod/mk_elfconfig
+2026-11-27T17:32:49.3817430Z   HOSTCC  scripts/dtc/fstree.o
+2026-11-27T17:32:49.4077497Z   CC      scripts/mod/devicetable-offsets.s
+2026-11-27T17:32:49.4427793Z   MKELF   scripts/mod/elfconfig.h
+2026-11-27T17:32:49.4440008Z   CHK     scripts/mod/devicetable-offsets.h
+2026-11-27T17:32:49.4467417Z   HOSTCC  scripts/dtc/data.o
+2026-11-27T17:32:49.4516695Z   UPD     scripts/mod/devicetable-offsets.h
+2026-11-27T17:32:49.4543837Z   HOSTCC  scripts/mod/sumversion.o
+2026-11-27T17:32:49.4659797Z   HOSTCC  scripts/genksyms/lex.lex.o
+2026-11-27T17:32:49.5727586Z   HOSTCC  scripts/dtc/livetree.o
+2026-11-27T17:32:49.6058111Z   HOSTCC  scripts/mod/modpost.o
+2026-11-27T17:32:49.7644883Z   HOSTLD  scripts/genksyms/genksyms
+2026-11-27T17:32:49.7674118Z   HOSTCC  scripts/dtc/treesource.o
+2026-11-27T17:32:49.7857388Z   HOSTCC  scripts/mod/file2alias.o
+2026-11-27T17:32:49.8725713Z   HOSTCC  scripts/dtc/srcpos.o
+2026-11-27T17:32:49.9619811Z   HOSTCC  scripts/dtc/checks.o
+2026-11-27T17:32:49.9804624Z   HOSTCC  scripts/dtc/util.o
+2026-11-27T17:32:50.0807025Z   SHIPPED scripts/dtc/dtc-lexer.lex.c
+2026-11-27T17:32:50.0949021Z   SHIPPED scripts/dtc/dtc-parser.tab.h
+2026-11-27T17:32:50.1028401Z   SHIPPED scripts/dtc/dtc-parser.tab.c
+2026-11-27T17:32:50.1148660Z   HOSTCC  scripts/selinux/genheaders/genheaders
+2026-11-27T17:32:50.1447973Z   HOSTCC  scripts/dtc/dtc-lexer.lex.o
+2026-11-27T17:32:50.1726138Z   HOSTLD  scripts/mod/modpost
+2026-11-27T17:32:50.1947405Z   HOSTCC  scripts/dtc/dtc-parser.tab.o
+2026-11-27T17:32:50.2078044Z   HOSTCC  scripts/selinux/mdp/mdp
+2026-11-27T17:32:50.3157221Z   CC      kernel/bounds.s
+2026-11-27T17:32:50.3480795Z   HOSTCC  scripts/kallsyms
+2026-11-27T17:32:50.3482428Z   CHK     include/generated/timeconst.h
+2026-11-27T17:32:50.3505826Z   HOSTLD  scripts/dtc/dtc
+2026-11-27T17:32:50.3603718Z   UPD     include/generated/timeconst.h
+2026-11-27T17:32:50.3633885Z   CHK     include/generated/bounds.h
+2026-11-27T17:32:50.3670019Z   UPD     include/generated/bounds.h
+2026-11-27T17:32:50.3719967Z   CC      arch/arm64/kernel/asm-offsets.s
+2026-11-27T17:32:50.3720970Z   HOSTCC  scripts/pnmtologo
+2026-11-27T17:32:50.5455361Z   HOSTCC  scripts/conmakehash
+2026-11-27T17:32:50.6267973Z   CHK     include/generated/asm-offsets.h
+2026-11-27T17:32:50.6305729Z   UPD     include/generated/asm-offsets.h
+2026-11-27T17:32:50.6327547Z   CALL    ../scripts/checksyscalls.sh
+2026-11-27T17:32:50.8776368Z   HOSTCC  scripts/sortextable
+2026-11-27T17:32:51.1641978Z   LDS     arch/arm64/kernel/vdso/vdso.lds
+2026-11-27T17:32:51.1823791Z   VDSOA   arch/arm64/kernel/vdso/gettimeofday.o
+2026-11-27T17:32:51.2081674Z   VDSOA   arch/arm64/kernel/vdso/note.o
+2026-11-27T17:32:51.2154133Z   VDSOA   arch/arm64/kernel/vdso/sigreturn.o
+2026-11-27T17:32:51.2381637Z   VDSOL   arch/arm64/kernel/vdso/vdso.so.dbg
+2026-11-27T17:32:51.2469533Z   VDSOSYM include/generated/vdso-offsets.h
+2026-11-27T17:32:51.3485109Z   CC      init/main.o
+2026-11-27T17:32:51.3609129Z   HOSTCC  usr/gen_init_cpio
+2026-11-27T17:32:51.5273974Z   GEN     usr/initramfs_data.cpio.gz
+2026-11-27T17:32:51.5592270Z   AS      usr/initramfs_data.o
+2026-11-27T17:32:51.5793757Z   LD      usr/built-in.o
+2026-11-27T17:32:51.5860135Z   CHK     include/generated/compile.h
+2026-11-27T17:32:51.6111671Z   UPD     include/generated/compile.h
+2026-11-27T17:32:51.6512072Z   CC      init/do_mounts.o
+2026-11-27T17:32:51.9718817Z   CC      init/do_mounts_rd.o
+2026-11-27T17:32:52.2285772Z   CC      arch/arm64/kernel/debug-monitors.o
+2026-11-27T17:32:52.3723886Z   CC      arch/arm64/mm/dma-mapping.o
+2026-11-27T17:32:52.6093826Z   CC      init/do_mounts_initrd.o
+2026-11-27T17:32:52.6553831Z   AS      arch/arm64/kernel/entry.o
+2026-11-27T17:32:52.7293737Z   CC      arch/arm64/kernel/irq.o
+2026-11-27T17:32:52.9703825Z   CC      init/do_mounts_dm.o
+2026-11-27T17:32:53.0013995Z   CC      arch/arm64/kernel/fpsimd.o
+2026-11-27T17:32:53.3503516Z   CC      init/noinitramfs.o
+2026-11-27T17:32:53.3864069Z   AS      arch/arm64/kernel/entry-fpsimd.o
+2026-11-27T17:32:53.4093309Z   CC      arch/arm64/kernel/process.o
+2026-11-27T17:32:53.5928660Z   CC      init/initramfs.o
+2026-11-27T17:32:53.8553690Z   CC      arch/arm64/mm/extable.o
+2026-11-27T17:32:53.9903992Z   CC      arch/arm64/mm/fault.o
+2026-11-27T17:32:54.0384495Z   CC      init/calibrate.o
+2026-11-27T17:32:54.0683953Z   CC      arch/arm64/kernel/ptrace.o
+2026-11-27T17:32:54.1564060Z   CC      init/init_task.o
+2026-11-27T17:32:54.9154729Z   CC      arch/arm64/mm/init.o
+2026-11-27T17:32:54.9288332Z   CC      init/version.o
+2026-11-27T17:32:55.1553964Z   LD      init/mounts.o
+2026-11-27T17:32:55.1609431Z   LD      init/built-in.o
+2026-11-27T17:32:55.1691192Z   AS      arch/arm64/mm/cache.o
+2026-11-27T17:32:55.1979963Z   LD      arch/arm64/net/built-in.o
+2026-11-27T17:32:55.2034031Z   CC      arch/arm64/kernel/setup.o
+2026-11-27T17:32:55.2753993Z   CC      arch/arm64/crypto/sha1-ce-glue.o
+2026-11-27T17:32:55.3636201Z   CC      arch/arm64/mm/copypage.o
+2026-11-27T17:32:55.5310139Z   AS      arch/arm64/crypto/sha1-ce-core.o
+2026-11-27T17:32:55.5531039Z   CC      arch/arm64/crypto/sha2-ce-glue.o
+2026-11-27T17:32:55.5712025Z   CC      arch/arm64/mm/flush.o
+2026-11-27T17:32:55.6213817Z From https://github.com/Baka-SU/BakaSU
+2026-11-27T17:32:55.6243854Z  * [new tag]           v2.0_beta  -> v2.0_beta
+2026-11-27T17:32:55.6263515Z  * [new tag]           v3.0.1     -> v3.0.1
+2026-11-27T17:32:55.6274083Z  * [new tag]           v3.1       -> v3.1
+2026-11-27T17:32:55.6304014Z  * [new tag]           v3.1.1     -> v3.1.1
+2026-11-27T17:32:55.6304603Z  * [new tag]           v3.1.2     -> v3.1.2
+2026-11-27T17:32:55.6305207Z  * [new tag]           v3.1.3     -> v3.1.3
+2026-11-27T17:32:55.6306056Z  * [new tag]           v3.1.4     -> v3.1.4
+2026-11-27T17:32:55.6306785Z  * [new tag]           v3.1.5     -> v3.1.5
+2026-11-27T17:32:55.6307324Z  * [new tag]           v3.1.6     -> v3.1.6
+2026-11-27T17:32:55.6307817Z  * [new tag]           v3.1.7     -> v3.1.7
+2026-11-27T17:32:55.6308324Z  * [new tag]           v3.1.8     -> v3.1.8
+2026-11-27T17:32:55.6308810Z  * [new tag]           v3.1.9     -> v3.1.9
+2026-11-27T17:32:55.6309308Z  * [new tag]           v3.2.0     -> v3.2.0
+2026-11-27T17:32:55.6309793Z  * [new tag]           v4.0.0     -> v4.0.0
+2026-11-27T17:32:55.6310272Z  * [new tag]           v4.1.0     -> v4.1.0
+2026-11-27T17:32:55.6310764Z  * [new tag]           v4.2.0-rc1 -> v4.2.0-rc1
+2026-11-27T17:32:55.6311274Z  * [new tag]           v4.2.0-rc2 -> v4.2.0-rc2
+2026-11-27T17:32:55.6311781Z  * [new tag]           v4.2.0-rc3 -> v4.2.0-rc3
+2026-11-27T17:32:55.7106550Z   CC      arch/arm64/kernel/signal.o
+2026-11-27T17:32:55.7564973Z -- BakaSU version code: 35286
+2026-11-27T17:32:55.7576338Z -- BakaSU version name: v4.2.0-rc3-cac1e793
+2026-11-27T17:32:55.7596792Z -- Supported Managers: KernelSU Official, KOWSU, BakaSU 
+2026-11-27T17:32:55.7605552Z -- KERNEL_VERSION: 4.9
+2026-11-27T17:32:55.7605963Z -- KERNEL_TYPE: Non-GKI
+2026-11-27T17:32:55.7606422Z -- BakaSU: using Manual Hook
+2026-11-27T17:32:55.7643558Z -- BakaSU/manual_hook: You are using LSM hooks for setuid hooks.
+2026-11-27T17:32:55.7673440Z -- BakaSU/manual_hook: You are using LSM hooks for init rc hooks.
+2026-11-27T17:32:55.7698043Z -- BakaSU/manual_hook: You are using input_handler for input hooks.
+2026-11-27T17:32:55.7783715Z -- You lost ksu_handle_execveat hook in your kernel
+2026-11-27T17:32:55.7798240Z -- Read: https://bakasu.org/guide/manual-integrate.html
+2026-11-27T17:32:55.7799381Z /home/runner/work/ksu-dipper/ksu-dipper/ksu/kernel/tools/manual_hook_check.mk:83: *** You should integrate BakaSU in your kernel..  Stop.
+2026-11-27T17:32:55.7800372Z make[2]: *** [../scripts/Makefile.modbuiltin:54: drivers/kernelsu] Error 2
+2026-11-27T17:32:55.7801271Z make[1]: *** [/home/runner/work/ksu-dipper/ksu-dipper/ksrc/Makefile:1356: drivers/modules.builtin] Error 2
+2026-11-27T17:32:55.7801985Z make[1]: *** Waiting for unfinished jobs....
+2026-11-27T17:32:55.7802436Z   CC      arch/arm64/kernel/sys.o
+2026-11-27T17:32:55.9323462Z   CC      arch/arm64/mm/ioremap.o
+2026-11-27T17:32:55.9369700Z   AS      arch/arm64/crypto/sha2-ce-core.o
+2026-11-27T17:32:55.9675724Z   CC      arch/arm64/crypto/ghash-ce-glue.o
+2026-11-27T17:32:56.0453950Z   AS      arch/arm64/crypto/ghash-ce-core.o
+2026-11-27T17:32:56.0763690Z   CC      arch/arm64/kernel/stacktrace.o
+2026-11-27T17:32:56.2573980Z   CC      arch/arm64/mm/mmap.o
+2026-11-27T17:32:56.2784072Z   CC      arch/arm64/crypto/aes-ce-cipher-glue.o
+2026-11-27T17:32:56.3259101Z   CC      arch/arm64/kernel/time.o
+2026-11-27T17:32:56.4694572Z   CC      arch/arm64/crypto/aes-ce-cipher-core.o
+2026-11-27T17:32:56.5091803Z   CC      arch/arm64/mm/pgd.o
+2026-11-27T17:32:56.5504060Z   CC      arch/arm64/kernel/traps.o
+2026-11-27T17:32:56.7104094Z   CC      arch/arm64/mm/mmu.o
+2026-11-27T17:32:56.7256319Z   CC      arch/arm64/crypto/aes-ce-ccm-glue.o
+2026-11-27T17:32:56.7471995Z   CC      arch/arm64/kernel/io.o
+2026-11-27T17:32:56.9661286Z   CC      arch/arm64/mm/context.o
+2026-11-27T17:32:57.1004132Z   AS      arch/arm64/crypto/aes-ce-ccm-core.o
+2026-11-27T17:32:57.1108220Z   CC      arch/arm64/kernel/vdso.o
+2026-11-27T17:32:57.1303887Z   CC      arch/arm64/crypto/aes-glue-ce.o
+2026-11-27T17:32:57.2584310Z   AS      arch/arm64/crypto/aes-ce.o
+2026-11-27T17:32:57.2875849Z   AS      arch/arm64/mm/proc.o
+2026-11-27T17:32:57.3168997Z   AS      arch/arm64/kernel/hyp-stub.o
+2026-11-27T17:32:57.3460624Z   CC      arch/arm64/mm/pageattr.o
+2026-11-27T17:32:57.4004088Z   CC      arch/arm64/kernel/psci.o
+2026-11-27T17:32:57.4924066Z   CC      arch/arm64/crypto/aes-glue-neon.o
+2026-11-27T17:32:57.5114356Z   CC      arch/arm64/kernel/cpu_ops.o
+2026-11-27T17:32:57.6005137Z   AS      arch/arm64/crypto/aes-neon.o
+2026-11-27T17:32:57.6323808Z   CC      arch/arm64/kernel/insn.o
+2026-11-27T17:32:57.6812477Z   LD      arch/arm64/mm/built-in.o
+2026-11-27T17:32:57.7001328Z   CC      arch/arm64/crypto/crc32-arm64.o
+2026-11-27T17:32:57.7718539Z   CC      arch/arm64/kernel/return_address.o
+2026-11-27T17:32:57.8458276Z   CC      arch/arm64/kernel/cpuinfo.o
+2026-11-27T17:32:58.0344276Z   LD      arch/arm64/crypto/sha1-ce.o
+2026-11-27T17:32:58.0373706Z   LD      arch/arm64/crypto/sha2-ce.o
+2026-11-27T17:32:58.0433450Z   LD      arch/arm64/crypto/ghash-ce.o
+2026-11-27T17:32:58.0463431Z   LD      arch/arm64/crypto/aes-ce-cipher.o
+2026-11-27T17:32:58.0514128Z   LD      arch/arm64/crypto/aes-ce-ccm.o
+2026-11-27T17:32:58.0571114Z   LD      arch/arm64/crypto/aes-ce-blk.o
+2026-11-27T17:32:58.0627681Z   LD      arch/arm64/crypto/aes-neon-blk.o
+2026-11-27T17:32:58.0669893Z   LD      arch/arm64/crypto/built-in.o
+2026-11-27T17:32:58.0778366Z   CC      arch/arm64/kernel/cpu_errata.o
+2026-11-27T17:32:58.1215047Z   CC      arch/arm64/kernel/cpufeature.o
+2026-11-27T17:32:58.1564048Z   CC      arch/arm64/kernel/alternative.o
+2026-11-27T17:32:58.2622781Z   CC      arch/arm64/kernel/cacheinfo.o
+2026-11-27T17:32:58.4001815Z   CC      arch/arm64/kernel/smp.o
+2026-11-27T17:32:58.4143539Z   CC      arch/arm64/kernel/smp_spin_table.o
+2026-11-27T17:32:58.4974654Z   CC      arch/arm64/kernel/topology.o
+2026-11-27T17:32:58.6254058Z   AS      arch/arm64/kernel/smccc-call.o
+2026-11-27T17:32:58.6494608Z   CC      arch/arm64/kernel/sys32.o
+2026-11-27T17:32:58.7684134Z   AS      arch/arm64/kernel/kuser32.o
+2026-11-27T17:32:58.7914091Z   CC      arch/arm64/kernel/signal32.o
+2026-11-27T17:32:58.8934369Z   CC      arch/arm64/kernel/sys_compat.o
+2026-11-27T17:32:58.9572725Z   AS      arch/arm64/kernel/entry32.o
+2026-11-27T17:32:58.9831212Z   CC      arch/arm64/kernel/arm64ksyms.o
+2026-11-27T17:32:59.1713941Z   CC      arch/arm64/kernel/module.o
+2026-11-27T17:32:59.2321350Z   CC      arch/arm64/kernel/module-plts.o
+2026-11-27T17:32:59.4171957Z   CC      arch/arm64/kernel/perf_regs.o
+2026-11-27T17:32:59.4400381Z   CC      arch/arm64/kernel/perf_callchain.o
+2026-11-27T17:32:59.4409856Z   CC      arch/arm64/kernel/perf_event.o
+2026-11-27T17:32:59.6828489Z   CC      arch/arm64/kernel/perf_trace_counters.o
+2026-11-27T17:32:59.7394090Z   CC      arch/arm64/kernel/perf_trace_user.o
+2026-11-27T17:32:59.8783492Z   CC      arch/arm64/kernel/hw_breakpoint.o
+2026-11-27T17:32:59.9003956Z   AS      arch/arm64/kernel/sleep.o
+2026-11-27T17:32:59.9264104Z   CC      arch/arm64/kernel/suspend.o
+2026-11-27T17:33:00.0404244Z In file included from ../include/asm-generic/preempt.h:4,
+2026-11-27T17:33:00.0464121Z                  from ./arch/arm64/include/generated/asm/preempt.h:1,
+2026-11-27T17:33:00.0524098Z                  from ../include/linux/preempt.h:59,
+2026-11-27T17:33:00.0553891Z                  from ../include/linux/percpu.h:5,
+2026-11-27T17:33:00.0583710Z                  from ../include/asm-generic/local64.h:4,
+2026-11-27T17:33:00.0584249Z                  from ./arch/arm64/include/generated/asm/local64.h:1,
+2026-11-27T17:33:00.0584762Z                  from ../include/linux/perf_event.h:25,
+2026-11-27T17:33:00.0613845Z                  from ../arch/arm64/kernel/perf_trace_user.c:12:
+2026-11-27T17:33:00.0643943Z In function ‘check_object_size’,
+2026-11-27T17:33:00.0674216Z     inlined from ‘copy_from_user’ at ../arch/arm64/include/asm/uaccess.h:450:2,
+2026-11-27T17:33:00.0675081Z     inlined from ‘perf_trace_write.part.0’ at ../arch/arm64/kernel/perf_trace_user.c:43:7:
+2026-11-27T17:33:00.0676079Z ../include/linux/thread_info.h:91:17: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-11-27T17:33:00.0733637Z    91 |                 __check_object_size(ptr, n, to_user);
+2026-11-27T17:33:00.0763633Z       |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-27T17:33:00.0764474Z ../arch/arm64/kernel/perf_trace_user.c: In function ‘perf_trace_write.part.0’:
+2026-11-27T17:33:00.0765402Z ../include/linux/thread_info.h:84:13: note: by argument 1 of type ‘const void *’ to ‘__check_object_size’ declared here
+2026-11-27T17:33:00.0766976Z    84 | extern void __check_object_size(const void *ptr, unsigned long n,
+2026-11-27T17:33:00.0767451Z       |             ^~~~~~~~~~~~~~~~~~~
+2026-11-27T17:33:00.0768024Z ../arch/arm64/kernel/perf_trace_user.c:35:14: note: ‘buf’ declared here
+2026-11-27T17:33:00.0768530Z    35 |         char buf[TRACE_USER_MAX_BUF_SIZE + 1];
+2026-11-27T17:33:00.0768889Z       |              ^~~
+2026-11-27T17:33:00.0769247Z In file included from ../include/asm-generic/preempt.h:4,
+2026-11-27T17:33:00.0769726Z                  from ./arch/arm64/include/generated/asm/preempt.h:1,
+2026-11-27T17:33:00.0770192Z                  from ../include/linux/preempt.h:59,
+2026-11-27T17:33:00.0770590Z                  from ../include/linux/spinlock.h:50,
+2026-11-27T17:33:00.0770965Z                  from ../include/linux/seqlock.h:35,
+2026-11-27T17:33:00.0771334Z                  from ../include/linux/time.h:5,
+2026-11-27T17:33:00.0771717Z                  from ../include/uapi/linux/timex.h:56,
+2026-11-27T17:33:00.0772122Z                  from ../include/linux/timex.h:56,
+2026-11-27T17:33:00.0772512Z                  from ../include/linux/sched.h:19,
+2026-11-27T17:33:00.0772885Z                  from ../include/linux/uaccess.h:4,
+2026-11-27T17:33:00.0773486Z                  from ../arch/arm64/kernel/perf_trace_counters.c:12:
+2026-11-27T17:33:00.0773990Z In function ‘check_object_size’,
+2026-11-27T17:33:00.0774543Z     inlined from ‘copy_from_user’ at ../arch/arm64/include/asm/uaccess.h:450:2,
+2026-11-27T17:33:00.0775353Z     inlined from ‘write_enabled_perftp_file_bool’ at ../arch/arm64/kernel/perf_trace_counters.c:123:6:
+2026-11-27T17:33:00.0776253Z ../include/linux/thread_info.h:91:17: warning: ‘buf’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-11-27T17:33:00.0776867Z    91 |                 __check_object_size(ptr, n, to_user);
+2026-11-27T17:33:00.0777250Z       |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-11-27T17:33:00.0777908Z ../arch/arm64/kernel/perf_trace_counters.c: In function ‘write_enabled_perftp_file_bool’:
+2026-11-27T17:33:00.0779045Z ../include/linux/thread_info.h:84:13: note: by argument 1 of type ‘const void *’ to ‘__check_object_size’ declared here
+2026-11-27T17:33:00.0803563Z    84 | extern void __check_object_size(const void *ptr, unsigned long n,
+2026-11-27T17:33:00.0833515Z       |             ^~~~~~~~~~~~~~~~~~~
+2026-11-27T17:33:00.0863902Z ../arch/arm64/kernel/perf_trace_counters.c:119:14: note: ‘buf’ declared here
+2026-11-27T17:33:00.0885184Z   119 |         char buf[32];
+2026-11-27T17:33:00.0893647Z       |              ^~~
+2026-11-27T17:33:00.1088447Z   CC      arch/arm64/kernel/cpuidle.o
+2026-11-27T17:33:00.1271848Z   CC      arch/arm64/kernel/bootinfo.o
+2026-11-27T17:33:00.2068303Z   CC      arch/arm64/kernel/pci.o
+2026-11-27T17:33:00.3433601Z   CC      arch/arm64/kernel/armv8_deprecated.o
+2026-11-27T17:33:00.3560454Z   CC      arch/arm64/kernel/kaslr.o
+2026-11-27T17:33:00.3904451Z   CC      arch/arm64/kernel/ssbd.o
+2026-11-27T17:33:00.5014182Z   CC      arch/arm64/kernel/hwconf_manager.o
+2026-11-27T17:33:00.5604243Z   CC      arch/arm64/kernel/probes/kprobes.o
+2026-11-27T17:33:00.5830138Z   OBJCOPY arch/arm64/kernel/vdso/vdso.so
+2026-11-27T17:33:00.5924142Z   AS      arch/arm64/kernel/vdso/vdso.o
+2026-11-27T17:33:00.6137749Z   LD      arch/arm64/kernel/vdso/built-in.o
+2026-11-27T17:33:00.6205915Z   CC      arch/arm64/kernel/probes/decode-insn.o
+2026-11-27T17:33:00.8642826Z   AS      arch/arm64/kernel/head.o
+2026-11-27T17:33:00.8809698Z   LDS     arch/arm64/kernel/vmlinux.lds
+2026-11-27T17:33:00.8976677Z   AS      arch/arm64/kernel/probes/kprobes_trampoline.o
+2026-11-27T17:33:00.9043405Z   CC      arch/arm64/kernel/probes/simulate-insn.o
+2026-11-27T17:33:01.0875954Z   LD      arch/arm64/kernel/probes/built-in.o
+2026-11-27T17:33:01.0919951Z   LD      arch/arm64/kernel/built-in.o
+2026-11-27T17:33:01.1237146Z make[1]: Leaving directory '/home/runner/work/ksu-dipper/ksu-dipper/ksrc/out'
+2026-11-27T17:33:01.1240868Z make: *** [Makefile:152: sub-make] Error 2
+2026-11-27T17:33:01.1256938Z ##[error]Process completed with exit code 2.
+2026-11-27T17:33:01.1346488Z ##[group]Run actions/upload-artifact@v7
+2026-11-27T17:33:01.1346728Z with:
+2026-11-27T17:33:01.1346913Z   name: build-log
+2026-11-27T17:33:01.1347098Z   path: build.log
+2026-11-27T17:33:01.1347286Z   if-no-files-found: ignore
+2026-11-27T17:33:01.1347489Z   compression-level: 6
+2026-11-27T17:33:01.1347676Z   overwrite: false
+2026-11-27T17:33:01.1347863Z   include-hidden-files: false
+2026-11-27T17:33:01.1348068Z   archive: true
+2026-11-27T17:33:01.1348241Z ##[endgroup]
+2026-11-27T17:33:01.2639969Z With the provided path, there will be 1 file uploaded
+2026-11-27T17:33:01.2646440Z Artifact name is valid!
+2026-11-27T17:33:01.2646962Z Root directory input is valid!
+2026-11-27T17:33:01.5924608Z Uploading artifact: build-log.zip
+2026-11-27T17:33:01.5954273Z Beginning upload of artifact content to blob storage
+2026-11-27T17:33:01.8412104Z Uploaded bytes 3030
+2026-11-27T17:33:01.9020716Z Finished uploading artifact content to blob storage!
+2026-11-27T17:33:01.9021566Z SHA256 digest of uploaded artifact is f9ed9a9488cc7b990a7fcb9ee1c6037e16cea2f50de54763928d45ae2362433d
+2026-11-27T17:33:01.9022228Z Finalizing artifact upload
+2026-11-27T17:33:02.4101144Z Artifact build-log successfully finalized. Artifact ID 15220682152
+2026-11-27T17:33:02.4101687Z Artifact build-log has been successfully uploaded! Final size is 3030 bytes. Artifact ID is 15220682152
+2026-11-27T17:33:02.4104999Z Artifact download URL: https://github.com/UserID114514/ksu-dipper/actions/runs/46042245690/artifacts/15220682152
+2026-11-27T17:33:02.4270519Z Post job cleanup.
+2026-11-27T17:33:02.5025249Z [command]/usr/bin/git version
+2026-11-27T17:33:02.5077014Z git version 2.56.1
+2026-11-27T17:33:02.5110116Z Temporarily overriding HOME='/home/runner/work/_temp/58217d43-2f7d-4667-835a-80f10fca70f9' before making global git config changes
+2026-11-27T17:33:02.5111086Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-27T17:33:02.5115131Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ksu-dipper/ksu-dipper
+2026-11-27T17:33:02.5148890Z Removing SSH command configuration
+2026-11-27T17:33:02.5155196Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-27T17:33:02.5192153Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-27T17:33:02.5451815Z Removing HTTP extra header
+2026-11-27T17:33:02.5457646Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-27T17:33:02.5494539Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-27T17:33:02.5739178Z Removing includeIf entries pointing to credentials config files
+2026-11-27T17:33:02.5744603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-27T17:33:02.5782240Z includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git.path
+2026-11-27T17:33:02.5784783Z includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git/worktrees/*.path
+2026-11-27T17:33:02.5785608Z includeif.gitdir:/github/workspace/.git.path
+2026-11-27T17:33:02.5786077Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-27T17:33:02.5793529Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git.path
+2026-11-27T17:33:02.5821043Z /home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:33:02.5832429Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-cbc456a9\-229e\-4c48\-bd70\-a2d6646feae7\.config
+2026-11-27T17:33:02.5877684Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git/worktrees/*.path
+2026-11-27T17:33:02.5910447Z /home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:33:02.5918476Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ksu-dipper/ksu-dipper/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-cbc456a9\-229e\-4c48\-bd70\-a2d6646feae7\.config
+2026-11-27T17:33:02.5955252Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-27T17:33:02.5980892Z /github/runner_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:33:02.5987400Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-cbc456a9\-229e\-4c48\-bd70\-a2d6646feae7\.config
+2026-11-27T17:33:02.6022859Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-27T17:33:02.6048423Z /github/runner_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config
+2026-11-27T17:33:02.6054474Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-cbc456a9\-229e\-4c48\-bd70\-a2d6646feae7\.config
+2026-11-27T17:33:02.6090867Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-27T17:33:02.6316251Z Removing credentials config '/home/runner/work/_temp/git-credentials-cbc456a9-229e-4c48-bd70-a2d6646feae7.config'
+2026-11-27T17:33:02.6463227Z Cleaning up orphan processes

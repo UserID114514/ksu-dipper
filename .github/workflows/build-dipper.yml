@@ -49,6 +49,9 @@ jobs:
           tail -3 ksrc/drivers/Makefile
           grep -n kernelsu ksrc/drivers/Kconfig
 
+      - name: 插入 Manual Hook
+        run: python3 patch_manual_hook.py ksrc
+
       - name: 修补新 gcc 兼容性
         run: |
           cd ksrc
