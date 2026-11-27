@@ -1,0 +1,166 @@
+name: Build dipper kernel (AOSP GCC 4.9)
+
+# 用 Android 10 原配工具链编 4.9 内核，绕开现代 gcc/clang 的全部兼容问题。
+# 参考 resukisu-dipper-kernel 已验证成功的方案，补上 AnyKernel3 打包。
+
+on:
+  workflow_dispatch:
+    inputs:
+      ksu_repo:
+        description: 'KSU 仓库'
+        required: true
+        default: 'https://github.com/Baka-SU/BakaSU.git'
+      ksu_ref:
+        description: 'KSU 分支'
+        required: true
+        default: 'main'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 240
+
+    env:
+      ARCH: arm64
+      TC64: ${{ github.workspace }}/tc/gcc64/bin/aarch64-linux-android-
+      TC32: ${{ github.workspace }}/tc/gcc32/bin/arm-linux-androideabi-
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 释放磁盘
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+          df -h / | tail -1
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            bc bison flex libssl-dev libelf-dev zip unzip gcc-aarch64-linux-gnu
+          git config --global --add safe.directory '*'
+
+      - name: 取 AOSP GCC 4.9 工具链
+        run: |
+          mkdir -p tc
+          curl -sSL -o /tmp/g64.tgz "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9/archive/refs/heads/lineage-17.1.tar.gz"
+          tar xzf /tmp/g64.tgz -C tc
+          mv tc/android_prebuilts_gcc_linux-x86_aarch64_aarch64-linux-android-4.9-lineage-17.1 tc/gcc64
+          curl -sSL -o /tmp/g32.tgz "https://github.com/LineageOS/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9/archive/refs/heads/lineage-17.1.tar.gz"
+          tar xzf /tmp/g32.tgz -C tc
+          mv tc/android_prebuilts_gcc_linux-x86_arm_arm-linux-androideabi-4.9-lineage-17.1 tc/gcc32
+          "${TC64}gcc" --version | head -1
+          "${TC32}gcc" --version | head -1
+
+      - name: 克隆内核
+        run: |
+          git clone --depth=1 --single-branch -b dipper-q-oss \
+            https://github.com/MiCode/Xiaomi_Kernel_OpenSource.git ksrc
+          head -4 ksrc/Makefile
+
+      - name: 集成 KernelSU
+        run: |
+          cd ksrc
+          git clone --depth=1 -b "${{ inputs.ksu_ref }}" "${{ inputs.ksu_repo }}" KernelSU
+          echo "KSU: $(git -C KernelSU rev-parse --short HEAD)"
+          ln -sfn ../../KernelSU/kernel drivers/kernelsu
+          grep -q kernelsu drivers/Makefile || echo 'obj-$(CONFIG_KSU) += kernelsu/' >> drivers/Makefile
+          grep -q 'drivers/kernelsu/Kconfig' drivers/Kconfig \
+            || sed -i '/endmenu/i source "drivers/kernelsu/Kconfig"' drivers/Kconfig
+          ls -ld drivers/kernelsu
+          test -e drivers/kernelsu/Kbuild
+
+      - name: 修补宿主工具链
+        run: |
+          cd ksrc
+          # 小米的 gcc-wrapper.py 是 python2 且把警告当错误
+          cat > scripts/gcc-wrapper.py <<'EOF'
+          #!/usr/bin/env python3
+          import subprocess, sys
+          sys.exit(subprocess.call(sys.argv[1:]))
+          EOF
+          # gcc 10+ 的 -fno-common 会让 dtc 的 yylloc 重复定义
+          for f in scripts/dtc/dtc-lexer.lex.c_shipped scripts/dtc/dtc-lexer.lex.c; do
+            [ -f "$f" ] || continue
+            sed -i 's/^YYLTYPE yylloc;$/extern YYLTYPE yylloc;/' "$f"
+            grep -n "YYLTYPE yylloc" "$f" || true
+          done
+
+      - name: 注入 manual hooks
+        run: python3 scripts/apply_hooks.py ksrc
+
+      - name: 配置 defconfig
+        run: |
+          DF="ksrc/arch/arm64/configs/dipper_user_defconfig"
+          {
+            echo ''
+            echo '# KernelSU'
+            echo 'CONFIG_KSU=y'
+            echo 'CONFIG_KSU_MANUAL_HOOK=y'
+            echo 'CONFIG_KSU_MULTI_MANAGER_SUPPORT=y'
+            # AUTO_* 开着会让 ksu_init_rc_hook 变成 struct static_key_true（4.9 >= 4.3），
+            # 与手工注入的 extern bool 冲突；且 sys_read/setuid/input 会退化成空壳。
+            echo '# CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK is not set'
+            echo '# CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK is not set'
+            echo '# CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK is not set'
+          } >> "$DF"
+          make -C ksrc O="$PWD/out" ARCH=arm64 CROSS_COMPILE="$TC64" \
+            CROSS_COMPILE_ARM32="$TC32" dipper_user_defconfig
+
+      - name: 校验配置
+        run: |
+          fail=0
+          chk()  { grep -q "^$1" out/.config && echo "  OK   $1" || { echo "  MISS $1"; fail=1; }; }
+          nchk() { grep -q "^$1" out/.config && { echo "  BAD  $1"; fail=1; } || echo "  OK   $1 未选中"; }
+          chk  CONFIG_KSU=y
+          chk  CONFIG_KSU_MANUAL_HOOK=y
+          chk  CONFIG_KALLSYMS_ALL=y
+          nchk CONFIG_KSU_TRACEPOINT_HOOK=y
+          nchk CONFIG_KSU_SUSFS=y
+          nchk CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK=y
+          nchk CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK=y
+          nchk CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK=y
+          [ "$fail" -eq 0 ] || { echo "配置校验失败"; exit 1; }
+
+      - name: 编译
+        run: |
+          set -o pipefail
+          make -C ksrc O="$PWD/out" ARCH=arm64 CROSS_COMPILE="$TC64" \
+            CROSS_COMPILE_ARM32="$TC32" CC="${TC64}gcc" \
+            -j"$(nproc)" Image.gz-dtb 2>&1 | tee build.log
+          ls -lh out/arch/arm64/boot/
+
+      - name: 打包 AnyKernel3
+        run: |
+          set -e
+          IMG=out/arch/arm64/boot/Image.gz-dtb
+          test -f "$IMG" || { echo "::error::没生成 Image.gz-dtb"; tail -60 build.log; exit 1; }
+          git clone --depth 1 https://github.com/osm0sis/AnyKernel3.git ak3
+          cd ak3
+          rm -rf .git
+          cp "../$IMG" .
+          sed -i 's|^kernel.string=.*|kernel.string=BakaSU for dipper|' anykernel.sh
+          sed -i 's|^block=.*|block=/dev/block/bootdevice/by-name/boot;|' anykernel.sh
+          sed -i 's|^device.name1=.*|device.name1=dipper|' anykernel.sh
+          sed -i '/^device.name[2-5]=/d' anykernel.sh
+          sed -i 's|^do.systemless=.*|do.systemless=0|' anykernel.sh
+          sed -i 's|^do.modules=.*|do.modules=0|' anykernel.sh
+          grep -nE "kernel.string|device.name1|^block=|do.devicecheck" anykernel.sh
+          zip -r9 ../BakaSU-dipper-ak3.zip . -x '.git/*'
+          ls -lh ../BakaSU-dipper-ak3.zip
+
+      - name: 上传
+        uses: actions/upload-artifact@v4
+        with:
+          name: bakasu-dipper-gcc49
+          path: |
+            BakaSU-dipper-ak3.zip
+            out/arch/arm64/boot/Image.gz-dtb
+
+      - name: 失败留日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log-gcc49
+          path: build.log
+          if-no-files-found: ignore
